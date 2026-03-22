@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AGRI-BOSS | Market & Logistics</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">AGRI-<span>BOSS</span></div>
+        <div class="status">SYSTEM ACTIVE</div>
+    </nav>
+
+    <main class="container">
+        
+        <!-- SECTION 1: MARKET PRICES -->
+        <section class="card">
+            <h2><i class="icon">📈</i> MARKET PRICE TRACKER</h2>
+            <input type="text" id="priceSearch" placeholder="Search crop (e.g. Rice, Tomato)..." onkeyup="filterPrices()">
+            <div class="table-wrapper">
+                <table id="priceTable">
+                    <thead>
+                        <tr>
+                            <th>CROP</th>
+                            <th>PRICE (per KG)</th>
+                            <th>TREND</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Palay (Rice)</td><td>₱19.00</td><td class="up">▲</td></tr>
+                        <tr><td>Red Onion</td><td>₱120.00</td><td class="down">▼</td></tr>
+                        <tr><td>Tomato</td><td>₱45.00</td><td class="stable">-</td></tr>
+                        <tr><td>Corn</td><td>₱22.00</td><td class="up">▲</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- SECTION 2: PROFIT CALCULATOR -->
+        <section class="card highlight">
+            <h2><i class="icon">💰</i> PROFIT CALCULATOR</h2>
+            <div class="calc-group">
+                <div class="input-box">
+                    <label>Weight (KG)</label>
+                    <input type="number" id="weight" placeholder="0.00">
+                </div>
+                <div class="input-box">
+                    <label>Price per KG</label>
+                    <input type="number" id="rate" placeholder="0.00">
+                </div>
+            </div>
+            <button class="btn-main" onclick="calculateProfit()">CALCULATE TOTAL</button>
+            <div class="result-display">
+                ESTIMATED GROSS: <span id="totalProfit">₱0.00</span>
+            </div>
+        </section>
+
+        <!-- SECTION 3: LOGISTICS BOARD -->
+        <section class="card">
+            <h2><i class="icon">🚛</i> TRUCK POOLING</h2>
+            <div class="form-group">
+                <input type="text" id="loc" placeholder="Your Location">
+                <input type="text" id="dest" placeholder="Destination Market">
+                <button class="btn-sub" onclick="postLoad()">POST LOAD</button>
+            </div>
+            <div id="truckBoard" class="logistics-list">
+                <!-- Posts will appear here -->
+                <div class="post-item"><strong>Admin:</strong> Truck leaving Pangasinan to Manila @ 4AM. (Space available)</div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
